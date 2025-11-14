@@ -66,9 +66,6 @@ impl ObligationBorrow {
 /// Tracks all deposits and borrows for a single user across multiple reserves
 #[account]
 pub struct Obligation {
-    /// Version of the obligation account
-    pub version: u8,
-
     /// Last update slot
     pub last_update_slot: u64,
 
@@ -89,22 +86,17 @@ pub struct Obligation {
 
     /// Cached total borrowed value in quote currency
     pub borrowed_value_sf: u128,
-
-    /// Reserved space for future upgrades
-    pub _reserved: [u64; 32],
 }
 
 impl Obligation {
     pub const BASE_LEN: usize = 8 +    // discriminator
-        1 +        // version
         8 +        // last_update_slot
         32 +       // market
         32 +       // owner
         4 +        // deposits vec length
         4 +        // borrows vec length
         16 +       // deposited_value_sf
-        16 +       // borrowed_value_sf
-        256;       // reserved (32 * 8)
+        16;        // borrowed_value_sf
 
     pub const DEPOSIT_LEN: usize = 32 + 8 + 16; // 56 bytes per deposit
     pub const BORROW_LEN: usize = 32 + 8 + 16 + 16; // 72 bytes per borrow
@@ -115,7 +107,6 @@ impl Obligation {
 
     /// Initialize a new obligation
     pub fn init(&mut self, market: Pubkey, owner: Pubkey, slot: u64) {
-        self.version = 1;
         self.last_update_slot = slot;
         self.market = market;
         self.owner = owner;

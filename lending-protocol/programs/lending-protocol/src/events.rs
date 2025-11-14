@@ -6,7 +6,6 @@ pub struct MarketInitialized {
     pub market: Pubkey,
     pub owner: Pubkey,
     pub market_authority: Pubkey,
-    pub quote_currency: [u8; 32],
 }
 
 /// Event emitted when a reserve is initialized

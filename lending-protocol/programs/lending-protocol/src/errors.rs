@@ -94,4 +94,13 @@ pub enum LendingError {
 
     #[msg("Invalid signer")]
     InvalidSigner,
+
+    #[msg("Oracle price is stale")]
+    StaleOraclePrice,
+
+    #[msg("Flash loans are not allowed - cannot borrow and repay in same slot")]
+    FlashLoanNotAllowed,
+
+    #[msg("Market is paused - operations are temporarily disabled")]
+    MarketPaused,
 }

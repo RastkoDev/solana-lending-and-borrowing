@@ -16,11 +16,8 @@ pub mod lending_protocol {
     use super::*;
 
     /// Initialize the lending market
-    pub fn initialize_market(
-        ctx: Context<InitializeMarket>,
-        quote_currency: [u8; 32],
-    ) -> Result<()> {
-        instructions::initialize_market::handler(ctx, quote_currency)
+    pub fn initialize_market(ctx: Context<InitializeMarket>) -> Result<()> {
+        instructions::initialize_market::handler(ctx)
     }
 
     /// Initialize a new reserve (token pool)
@@ -69,5 +66,15 @@ pub mod lending_protocol {
     /// Liquidate an unhealthy obligation
     pub fn liquidate(ctx: Context<Liquidate>, repay_amount: u64) -> Result<()> {
         instructions::liquidate::handler(ctx, repay_amount)
+    }
+
+    /// Pause the market - emergency stop
+    pub fn pause_market(ctx: Context<PauseMarket>) -> Result<()> {
+        instructions::pause_market::handler(ctx)
+    }
+
+    /// Unpause the market - resume operations
+    pub fn unpause_market(ctx: Context<UnpauseMarket>) -> Result<()> {
+        instructions::unpause_market::handler(ctx)
     }
 }

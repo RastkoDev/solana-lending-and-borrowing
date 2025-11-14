@@ -6,6 +6,7 @@ use crate::utils::calculate_value;
 
 #[derive(Accounts)]
 pub struct DepositCollateral<'info> {
+    #[account(constraint = market.is_active @ LendingError::MarketPaused)]
     pub market: Account<'info, Market>,
 
     #[account(

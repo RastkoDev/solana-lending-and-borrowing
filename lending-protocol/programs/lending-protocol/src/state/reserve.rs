@@ -109,9 +109,6 @@ impl Default for ReserveConfig {
 /// Reserve state account
 #[account]
 pub struct Reserve {
-    /// Version of the reserve account
-    pub version: u8,
-
     /// Last update slot for this reserve
     pub last_update_slot: u64,
 

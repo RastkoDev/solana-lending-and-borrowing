@@ -106,7 +106,6 @@ pub fn handler(
     );
 
     // Initialize reserve
-    reserve.version = 1;
     reserve.last_update_slot = clock.slot;
     reserve.last_update_ts = clock.unix_timestamp;
     reserve.market = ctx.accounts.market.key();

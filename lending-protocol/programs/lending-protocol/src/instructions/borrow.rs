@@ -6,7 +6,8 @@ use crate::utils::calculate_value;
 
 #[derive(Accounts)]
 pub struct Borrow<'info> {
-    pub market: Account<'info, Market>,
+    #[account(constraint = market.is_active @ LendingError::MarketPaused)]
+    pub market: Box<Account<'info, Market>>,
 
     #[account(
         mut,
@@ -14,7 +15,7 @@ pub struct Borrow<'info> {
         constraint = !reserve.is_stale(clock.slot) @ LendingError::ReserveStale,
         constraint = reserve.config.is_active @ LendingError::ReserveDisabled
     )]
-    pub reserve: Account<'info, Reserve>,
+    pub reserve: Box<Account<'info, Reserve>>,
 
     #[account(
         mut,
@@ -22,7 +23,7 @@ pub struct Borrow<'info> {
         has_one = owner @ LendingError::InvalidObligationOwner,
         constraint = !obligation.is_stale(clock.slot) @ LendingError::ReserveStale
     )]
-    pub obligation: Account<'info, Obligation>,
+    pub obligation: Box<Account<'info, Obligation>>,
 
     /// Reserve's liquidity vault
     #[account(
@@ -57,6 +58,12 @@ pub fn handler(ctx: Context<Borrow>, amount: u64) -> Result<()> {
     let reserve = &mut ctx.accounts.reserve;
     let obligation = &mut ctx.accounts.obligation;
     let clock = &ctx.accounts.clock;
+
+    // SECURITY: Prevent flash loans - ensure no borrow/repay in same slot
+    require!(
+        obligation.last_update_slot != clock.slot,
+        LendingError::FlashLoanNotAllowed
+    );
 
     // Check if reserve has enough liquidity
     require!(

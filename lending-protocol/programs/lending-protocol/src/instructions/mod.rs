@@ -8,6 +8,8 @@ pub mod deposit_collateral;
 pub mod borrow;
 pub mod repay;
 pub mod liquidate;
+pub mod pause_market;
+pub mod unpause_market;
 
 pub use initialize_market::*;
 pub use initialize_reserve::*;
@@ -19,3 +21,5 @@ pub use deposit_collateral::*;
 pub use borrow::*;
 pub use repay::*;
 pub use liquidate::*;
+pub use pause_market::*;
+pub use unpause_market::*;

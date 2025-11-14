@@ -6,6 +6,7 @@ use crate::utils::Decimal;
 
 #[derive(Accounts)]
 pub struct Liquidate<'info> {
+    #[account(constraint = market.is_active @ LendingError::MarketPaused)]
     pub market: Box<Account<'info, Market>>,
 
     /// Reserve being repaid (debt)

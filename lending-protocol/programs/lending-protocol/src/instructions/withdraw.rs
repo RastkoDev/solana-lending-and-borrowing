@@ -5,6 +5,7 @@ use crate::errors::LendingError;
 
 #[derive(Accounts)]
 pub struct Withdraw<'info> {
+    #[account(constraint = market.is_active @ LendingError::MarketPaused)]
     pub market: Account<'info, Market>,
 
     #[account(
