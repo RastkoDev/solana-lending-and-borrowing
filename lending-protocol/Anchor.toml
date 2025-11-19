@@ -15,7 +15,7 @@ lending_protocol = "8DV8Npfg4rN9iEKXoGQ5Vs7z5xqFbo4wgeBuTYEGKGBR"
 url = "https://api.apr.dev"
 
 [provider]
-cluster = "Devnet"
+cluster = "Localnet"
 wallet = "~/.config/solana/id.json"
 
 [scripts]

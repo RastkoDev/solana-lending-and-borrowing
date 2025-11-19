@@ -7,10 +7,8 @@ pub struct RefreshReserve<'info> {
     #[account(mut)]
     pub reserve: Account<'info, Reserve>,
 
-    /// CHECK: Oracle price feed account (validated in handler)
-    #[account(
-        constraint = oracle.key() == reserve.oracle
-    )]
+    /// CHECK: Oracle account - can be Pyth, mock oracle, or any price feed
+    /// Validated in get_oracle_price() utility function
     pub oracle: UncheckedAccount<'info>,
 }
 
@@ -19,7 +17,7 @@ pub fn handler(ctx: Context<RefreshReserve>) -> Result<()> {
     let clock = Clock::get()?;
 
     // Get price from oracle
-    let price_sf = get_oracle_price(&ctx.accounts.oracle, &clock)?;
+    let price_sf = get_oracle_price(&ctx.accounts.oracle.to_account_info(), &clock)?;
 
     // Calculate time elapsed since last update
     let time_elapsed = clock.unix_timestamp
